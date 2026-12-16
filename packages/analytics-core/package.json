@@ -34,20 +34,21 @@
     "./client": {
       "types": "./dist/types.d.ts",
       "import": "./dist/client/core.module.js",
-      "require": "./dist/client/core.js"
+      "require": "./dist/client/core.cjs"
     }
   },
   "browser": {
-    "./dist/server/analytics-core.cjs": "./dist/client/core.js",
+    "./dist/server/analytics-core.cjs": "./dist/client/core.cjs",
     "./dist/server/analytics-core.umd.js": "./dist/client/core.umd.js",
     "./dist/server/analytics-core.module.js": "./dist/client/core.module.js"
   },
   "sideEffects": false,
   "scripts": {
     "test": "uvu tests '.test.([mc]js|[jt]sx?)$'",
+    "test:package": "node tests/package-exports.cjs",
     "test:watch": "watchlist tests -- npm test",
     "prebuild": "rimraf _temp-types && cd ../analytics-utils && npm run build",
-    "build": "npm run build-client && npm run build-server && npm run types",
+    "build": "npm run build-client && npm run build-server && npm run types && npm run test:package",
     "build-client": "cd client && npm run build",
     "build-server": "cd server && npm run build",
     "types": "../../node_modules/.bin/jsdoc -t ../../node_modules/tsd-jsdoc/dist -r ./src/ -d _temp-types && node scripts/types.cjs",
@@ -62,10 +63,12 @@
   },
   "files": [
     "dist/**/*.js",
+    "dist/**/*.cjs",
     "dist/**/*.js.map",
     "dist/**/*.d.ts",
     "dist/**/package.json",
     "client/**/*.js",
+    "client/**/*.cjs",
     "client/**/*.js.map",
     "client/**/*.d.ts",
     "client/**/package.json",
